@@ -65,3 +65,8 @@ src/.pdb_cache/
 !tests/**/*.json
 !tests/**/*.csv
 !tests/**/
+
+# Generated tutorial runs and source-response caches
+/tutorials/outputs/
+/tutorials/.cache/
+/.cache/silkroute_tutorials/
