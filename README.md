@@ -480,14 +480,14 @@ Issues and pull requests should keep the docs aligned with what is implemented a
 
 If you use SilkRoute in your research, please cite:
 
-> Fernández Villegas, D.; García - Vinuesa, J. A.; Alvarez Saravia, D.; Medina-Ortiz, D.
+> Fernández Villegas, D.; García-Vinuesa, J. A.; Álvarez Saravia, D.; Medina-Ortiz, D.
 > *SilkRoute: Reproducible Biological Data Retrieval*.
 > Version 0.2.0, 2026. Zenodo.
 > https://doi.org/10.5281/zenodo.21930739
 
 ```bibtex
 @software{silkroute2026,
-  author    = {Fernández Villegas, Diego and García - Vinuesa, Julián Alfonso and Alvarez Saravia, Diego and Medina-Ortiz, David},
+  author    = {Fernández Villegas, Diego and García-Vinuesa, Julián Alfonso and Álvarez Saravia, Diego and Medina-Ortiz, David},
   title     = {{SilkRoute}: Reproducible Biological Data Retrieval},
   year      = {2026},
   version   = {0.2.0},
@@ -497,12 +497,12 @@ If you use SilkRoute in your research, please cite:
 }
 ```
 
-To cite this exact release, use the version DOI [10.5281/zenodo.23652017](https://doi.org/10.5281/zenodo.23652017).
-Machine-readable metadata lives in [CITATION.cff](CITATION.cff).
+The DOI above always points to the latest version. To cite a specific release, use its version DOI from the [Zenodo record](https://doi.org/10.5281/zenodo.21930739).
+Machine-readable metadata lives in [CITATION.cff](https://github.com/kren-ai-lab/silk-route/blob/main/CITATION.cff).
 
 ## License
 
-**MIT**. See [LICENSE](LICENSE).
+**MIT**. See [LICENSE](https://github.com/kren-ai-lab/silk-route/blob/main/LICENSE).
 
 ## Acknowledgements
 
