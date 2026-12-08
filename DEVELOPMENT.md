@@ -3,7 +3,7 @@
 This guide covers local setup, day-to-day commands, and the code structure behind
 SilkRoute.
 
-## Local Setup
+## Local setup
 
 SilkRoute uses `uv` for environment management and `taskipy` for common developer
 commands.
@@ -20,7 +20,7 @@ Editable install with `pip` also works:
 pip install -e ".[dev,tests]"
 ```
 
-## Common Commands
+## Common commands
 
 Run tests:
 
@@ -54,7 +54,7 @@ Smoke-test the CLI:
 uv run silkroute --help
 ```
 
-## Project Layout
+## Project layout
 
 ```text
 silkroute/
@@ -74,14 +74,14 @@ tests/                    # Mirrors the source tree
 examples/                 # Scripts for manual exploration
 ```
 
-## Design Rules
+## Design rules
 
 - Avoid side effects on import (public top-level API is lazy via `__getattr__`).
 - Use logging instead of `print`.
 - New interfaces inherit from `BaseAPIInterface` and declare their `DBConfig`.
 - Keep the public API small and explicit.
 
-## Testing Notes
+## Testing notes
 
 The test suite is designed to run offline.
 
@@ -122,7 +122,7 @@ SILKROUTE_CAPTURE=1 uv run python -m tests._capture.capture rhea chebi
 
 Each capture drives the real interface, so the request (URL, params, method,
 body) matches production exactly, and records the raw HTTP body the interface
-receives — the same payload the offline tests register with `niquests_mock`.
+receives, the same payload the offline tests register with `niquests_mock`.
 
 Credentialed / non-HTTP APIs are captured only when their env vars are present
 (`SILKROUTE_BIOGRID_API_KEY`, `SILKROUTE_REFSEQ_EMAIL`,
@@ -131,15 +131,14 @@ with a log line. These read from a gitignored `.env` at the repo root, loaded
 automatically by the capture script.
 
 Because fixtures are real bodies, re-capturing can change response shape and
-require updating the affected test assertions — that is expected and the point:
-the tests then reflect what the APIs actually return.
+require updating the affected test assertions. The tests then reflect what the APIs actually return.
 
 ### Scheduled re-capture (`refresh-fixtures` workflow)
 
 `.github/workflows/refresh-fixtures.yml` runs the capture script on the 1st and
 15th of every month at 06:00 UTC (also on `workflow_dispatch`, with an optional
-space-separated `apis` input). It always checks out and targets `dev`, never `main`
-— the file only lives on the default branch because that is where GitHub fires
+space-separated `apis` input). It always checks out and targets `dev`, never `main`.
+The file only lives on the default branch because that is where GitHub fires
 `schedule` from.
 
 What happens next depends on the offline suite, run in-job against the fresh
@@ -173,7 +172,7 @@ APIs skip themselves and their fixtures stay frozen.
 `.github/workflows/publish-pypi.yml` builds with `uv build` and publishes to PyPI
 via [trusted publishing](https://docs.pypi.org/trusted-publishers/) (OIDC, no API
 token stored in the repo). It triggers on any `v*` tag, and on `workflow_dispatch`
-for a build-only dry run — the `publish` job is gated on `startsWith(github.ref,
+for a build-only dry run; the `publish` job is gated on `startsWith(github.ref,
 'refs/tags/v')`, so a manual run only produces artifacts.
 
 The version is dynamic: hatch reads `__version__` from `silkroute/__init__.py`. To
@@ -191,6 +190,6 @@ One-time setup on PyPI: add a trusted publisher for project `silkroute` with own
 `pypi`. The `pypi` GitHub environment is where any release approvals or reviewers
 would go.
 
-## Additional Context
+## Additional context
 
 For more architecture detail, see [AGENTS.md](AGENTS.md).
