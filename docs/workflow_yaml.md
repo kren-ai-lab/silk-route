@@ -1,4 +1,4 @@
-# Workflow YAML Descriptors
+# Workflow YAML descriptors
 
 SilkRoute workflow YAML files are structured dataset descriptors for reproducible data acquisition runs. They configure the current workflow CLI, describe the dataset objective, preserve query and execution context, and generate metadata plus a compact run summary.
 
@@ -12,10 +12,10 @@ schema_version: "workflow-v1"
 
 No other schema version is accepted.
 
-The old top-level key `version` is forbidden. Use only
+The top-level key `version` is forbidden. Use only
 `schema_version: "workflow-v1"` for the workflow YAML schema marker.
 
-## Execution Model
+## Execution model
 
 The workflow execution strategy is configured with:
 
@@ -31,7 +31,7 @@ Valid `dataset.mode` values are:
 
 The CLI equivalent is `--mode` (or `-d`) with the same values.
 
-## CLI Override Priority
+## CLI override priority
 
 When a YAML descriptor and CLI options are both provided, values are resolved in this order:
 
@@ -56,7 +56,6 @@ silkroute workflow validate-config examples/workflows/protein_query_first_minima
 ```
 
 The organized workflow-v1 examples live under `examples/workflows/`.
-There are no legacy workflow YAML examples outside that directory.
 Use `examples/workflows/full_options_reference.yml` as the tutorial/reference
 descriptor for the full schema surface. It is documentation-oriented and is not
 intended to be executed as a complete workflow.
@@ -89,7 +88,7 @@ metadata walkthrough notebooks are designed to work offline when the local
 package dependencies are installed. Notebooks that run workflow descriptors
 clearly mark live API cells and handle network/API failures gracefully.
 
-## Top-Level Sections
+## Top-level sections
 
 Required top-level sections:
 
@@ -134,7 +133,7 @@ The canonical top-level order is:
 8. `reporting`
 9. Optional descriptive extension sections
 
-## Field Reference
+## Field reference
 
 Field roles:
 
@@ -198,7 +197,7 @@ or summaries, but they must not be described as execution controls:
 | `harmonization.sequence_column` | Used only for generated unique-sequence reporting when matching tabular output exists. |
 | `reporting` custom fields | Preserved YAML-safe descriptive values unless overwritten by generated reporting. |
 
-Future features are listed in [Future Workflow YAML Features](#future-workflow-yaml-features).
+Future features are listed in [Future workflow YAML features](#future-workflow-yaml-features).
 
 The lightweight schema definition and workflow-v1 validator used by GUI or YAML
 generator tools are available through:
@@ -563,8 +562,8 @@ enrichment row.
 ### `harmonization`
 
 Harmonization controls the record id column and a reporting aid. Unknown keys are
-validation errors; the former `label_column`, `unique_sequence_strategy` and
-`metadata_fields` keys were never used by the workflow and are no longer accepted.
+validation errors; `label_column`, `unique_sequence_strategy` and
+`metadata_fields` are not accepted.
 
 | Field | Type | Required | Default | Role | Internal mapping | Limitations |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -596,7 +595,7 @@ validation errors; the former `label_column`, `unique_sequence_strategy` and
 | `notes` | string or null | Optional | `null` | Descriptive | Preserved unless overwritten by user/metadata processing | Does not affect execution. |
 | other fields | YAML-safe values | Optional | omitted | Descriptive | Preserved in metadata and summary | Unsupported value types are rejected. |
 
-## Forbidden Fields
+## Forbidden fields
 
 These YAML fields are not supported:
 
@@ -714,7 +713,7 @@ references the artifact with `graph_file`, `graph_file_size_bytes`, and
 for a row, the inline `graph_json` payload is preserved in the tabular output
 so data is not lost.
 
-## Example: Minimal Protein Query Workflow
+## Example: minimal protein query workflow
 
 ```yaml
 schema_version: "workflow-v1"
@@ -750,7 +749,7 @@ export:
   summary_file: "run_summary.yml"
 ```
 
-## Example: Disease-Oriented UniProt Query
+## Example: disease-oriented UniProt query
 
 ```yaml
 schema_version: "workflow-v1"
@@ -786,7 +785,7 @@ export:
   summary_file: "run_summary.yml"
 ```
 
-## Future Workflow YAML Features
+## Future workflow YAML features
 
 These features are not part of the current executable workflow behavior.
 They are documented as possible future extensions and must not be used as active fields in executable examples until implementation and tests exist.
@@ -806,7 +805,7 @@ update the implementation, tests, examples, and this documentation together.
 | Cross-source integration | `cross_source_integration` | Allow explicit integration rules across multiple databases. | Future feature unless the workflow code supports it directly and tests cover it. |
 | Runtime reporting fields in YAML | `reporting.workflow_execution_time_seconds`, `reporting.retrieved_records`, `reporting.unique_sequences` | Represent measured outputs from workflow execution. | Generated outputs, not user-authored input fields. They should appear in metadata or summaries generated after execution, not in executable YAML examples. |
 
-## Validation Notes
+## Validation notes
 
 The schema above is based on the current implementation in:
 
