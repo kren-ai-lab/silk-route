@@ -359,47 +359,30 @@ values, and `query.fields` stores UniProt field IDs rather than the visible labe
 semantics, connector versus match mode, return-field selection, harmonization controls, and smoke
 tests.
 
+## Tutorials
+
+The [guided tutorials](tutorials/README.md) cover direct API access, dataset selection, cross-database enrichment, Python workflows, cache behavior, and export validation. The existing [examples](examples/) remain standalone demonstrations.
+
 ## Python API
 
-Fetch a batch through a database interface:
+The generic interfaces can return parsed records and fetch metadata, then export a Polars table:
 
 ```python
-import polars as pl
-from silkroute import UniprotInterface
+from silkroute import AlphafoldInterface
+from silkroute.core.export import export_dataframe
 
-df = pl.DataFrame(
-    {
-        "id": [1, 2, 3],
-        "accession": ["A1L3X0", "A0JNC4", "A2RUC4"],
-    }
+alphafold = AlphafoldInterface(structures=None)  # prediction metadata only
+frame, metadata = alphafold.fetch_single(
+    "P69905", method="prediction", parse=True, format="dataframe",
+    fields_to_extract=["entryId", "uniprotAccession"],
 )
-
-uniprot = UniprotInterface()
-results, _ = uniprot.download_batch(
-    df,
-    id_column="accession",
-    auto_db=False,
-    from_db="UniProtKB_AC-ID",
-    to_db="UniProtKB",
-    batch_size=100,
-)
-results_df, _ = uniprot.parse(results, None)
-print(results_df)
+if metadata["failed"]["ids"]:
+    raise RuntimeError(metadata["failed"])
+path = export_dataframe(frame, "outputs/alphafold_P69905.parquet")
+print(path, metadata["fetched"], metadata["cached"])
 ```
 
-Then enrich those results with cross-referenced records from other databases:
-
-```python
-from silkroute.core.crossref_enricher import CrossRefEnricher, EndpointSpec
-
-specs = [
-    EndpointSpec(database="alphafold", endpoint="prediction"),
-    EndpointSpec(database="pdb", endpoint="entry"),
-]
-
-enricher = CrossRefEnricher(specs)
-concat_df, _ = enricher.enrich(results_df, concat_results=True)
-```
+`fetch_batch()` applies the same cache and parsing controls to compatible interfaces. UniProt uses its specialized `submit_search()`, `parse()`, and `download_batch()` methods for search and ID mapping; its generic `fetch_single()` path is unsupported. See the [guided tutorials](tutorials/README.md) for all three database types, direct export, enrichment, and Python workflow composition. [YAML workflows](docs/workflow_yaml.md) and the `silkroute workflow` CLI are documented separately.
 
 ## Configuration
 
