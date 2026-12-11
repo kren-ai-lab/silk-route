@@ -63,6 +63,11 @@ dev = [
     "ruff>=0.17,<0.18",
     "taskipy>=1.14,<2.0",
 ]
+tutorials = [
+    "ipykernel>=6.29",
+    "ipython>=8.0",
+    "nbmake>=1.5,<2.0",
+]
 
 [project.scripts]
 silkroute = "silkroute.cli.main:app"

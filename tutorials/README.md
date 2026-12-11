@@ -17,16 +17,13 @@ The existing [examples](../examples/) are standalone demonstrations. The [YAML w
 SilkRoute supports Python **3.11 through 3.14**. From this repository root, use a Python interpreter in that range:
 
 ```bash
-python -m venv .venv
-# Activate .venv for your shell, then:
-python -m pip install -e . jupyterlab ipykernel
-python -m ipykernel install --user --name silkroute-tutorials --display-name "SilkRoute tutorials"
-python -m jupyter lab
+uv sync --group tutorials
+uv run jupyter lab
 ```
 
-Select the **SilkRoute tutorials** kernel. The editable install brings in the core dependencies defined in [`pyproject.toml`](../pyproject.toml): Polars, PyArrow, Biopython, Zeep, python-dotenv, PyYAML, Typer, dicttoxml, platformdirs, and Niquests. JupyterLab and ipykernel are notebook tools, outside the core package. No notebook needs the optional GUI extra or API credentials for its selected public sources.
+The `tutorials` dependency group adds notebook tools (ipykernel, nbmake). The editable install brings in the core dependencies defined in [`pyproject.toml`](../pyproject.toml): Polars, PyArrow, Biopython, Zeep, python-dotenv, PyYAML, Typer, dicttoxml, platformdirs, and Niquests. JupyterLab and ipykernel are notebook tools, outside the core package. No notebook needs the optional GUI extra or API credentials for its selected public sources.
 
-Launch Jupyter from the repository root or `tutorials/`. The notebooks find `pyproject.toml` and the local `silkroute` package, and warn if another package location or version is imported. Each execution writes to a new ignored `tutorials/outputs/<notebook>/<UTC-run-id>/` directory. Shared source caches live under ignored `.cache/silkroute_tutorials/<notebook>/`. Notebook 05 deliberately creates a new isolated AlphaFold cache for every run to demonstrate an uncached fetch followed by a real cache hit. Its two calls must be evaluated from returned `fetched`, `cached`, and `failed` metadata, not from file presence alone.
+Launch Jupyter from the repository root or `tutorials/`. The notebooks locate the repository root via `pyproject.toml`, and warn if the imported version differs from the validated one. Each execution writes to a new ignored `tutorials/outputs/<notebook>/<UTC-run-id>/` directory. Shared source caches live under ignored `.cache/silkroute_tutorials/<notebook>/`. Notebook 05 deliberately creates a new isolated AlphaFold cache for every run to demonstrate an uncached fetch followed by a real cache hit. Its two calls must be evaluated from returned `fetched`, `cached`, and `failed` metadata, not from file presence alone.
 
 ## API coverage
 

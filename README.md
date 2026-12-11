@@ -29,13 +29,16 @@ SilkRoute supports Python 3.11 through 3.14.
 pip install silkroute
 ```
 
-Install the supported `gui` extra only if you need the NiceGUI descriptor editor:
+Install optional extras as needed:
+
+- `gui` for the NiceGUI descriptor editor
+- `dev` for linting and type checking
+- `tests` for the test suite
 
 ```bash
 pip install 'silkroute[gui]'
+pip install 'silkroute[dev,tests]'
 ```
-
-For contributor tools and offline tests in a clone, use the `dev` dependency group with `uv sync --group dev` (see [DEVELOPMENT.md](DEVELOPMENT.md)).
 
 Only the credentialed APIs and the experimental sequence search need setup beyond the install.
 
