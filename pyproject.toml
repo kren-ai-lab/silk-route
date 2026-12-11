@@ -83,6 +83,9 @@ path = "silkroute/__init__.py"
 [tool.hatch.build.targets.wheel]
 packages = ["silkroute"]
 
+[tool.hatch.build.targets.sdist]
+exclude = ["/tutorials"]
+
 [tool.ruff]
 line-length = 110
 target-version = "py312"
