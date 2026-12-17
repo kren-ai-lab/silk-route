@@ -1,10 +1,17 @@
-# SilkRoute
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+  <img alt="SilkRoute" src="docs/logo-light.svg" width="400">
+</picture>
 
 [![PyPI](https://img.shields.io/pypi/v/silkroute?style=flat-square)](https://pypi.org/project/silkroute/)
 [![PyVersions](https://img.shields.io/pypi/pyversions/silkroute?style=flat-square)](https://github.com/kren-ai-lab/silk-route)
 [![Tests](https://img.shields.io/github/actions/workflow/status/kren-ai-lab/silk-route/tests.yml?style=flat-square)](https://github.com/kren-ai-lab/silk-route/actions/workflows/tests.yml)
 ![License](https://img.shields.io/github/license/kren-ai-lab/silk-route?style=flat-square)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21930739-blue?style=flat-square)](https://doi.org/10.5281/zenodo.21930739)
+
+</div>
 
 SilkRoute is a Python library and command-line tool for reproducible biological data retrieval.
 
